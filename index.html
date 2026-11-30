@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Mission Advent | Fuel4 Marketing</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#06141F; --panel:#0B2233; --line:#17384F; --line2:#2A4F68;
+  --blue:#00648C; --cyan:#7FD1F0; --orange:#CFFF00;
+  --text:#E8F1F6; --muted:#9DB4C2;
+  --spass:#FF8A3D; --arbeit:#7FD1F0; --kreativ:#F2C14E; --wissen:#6FCF97; --privat:#C79BFF;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 Aptos,Arial,Helvetica,sans-serif;
+  background-image:
+   radial-gradient(1px 1px at 12% 18%,#7FD1F055 50%,transparent 51%),
+   radial-gradient(1px 1px at 78% 8%,#ffffff44 50%,transparent 51%),
+   radial-gradient(1.5px 1.5px at 90% 40%,#7FD1F044 50%,transparent 51%),
+   radial-gradient(1px 1px at 30% 62%,#ffffff33 50%,transparent 51%),
+   radial-gradient(1px 1px at 5% 85%,#7FD1F044 50%,transparent 51%),
+   radial-gradient(1.5px 1.5px at 62% 92%,#ffffff33 50%,transparent 51%);
+  background-repeat:no-repeat;background-size:100% 100%}
+.wrap{max-width:900px;margin:0 auto;padding:28px 20px 56px}
+header{display:flex;gap:16px;align-items:center;color:var(--muted);font-size:13px}
+header img{width:60px;height:auto;border-radius:6px;display:block}
+h1{font:800 clamp(34px,7vw,52px)/1.05 Aptos,Arial,Helvetica,sans-serif;margin:22px 0 10px;letter-spacing:-.5px}
+.lead{color:var(--cyan);font-size:17px;max-width:60ch;margin:0 0 22px}
+.statusbar{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;
+  background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:6px;padding:14px 18px;margin-bottom:26px}
+.progress{flex:1 1 240px}
+.progress .t{font-size:13px;color:var(--muted);margin-bottom:6px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--orange);transition:width .4s}
+.preview{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;cursor:pointer}
+.preview input{accent-color:var(--orange);width:16px;height:16px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px 14px;margin:0 0 44px;padding:0;list-style:none}
+.grid li{display:flex;flex-direction:column;align-items:center;gap:9px}
+.cap{font-size:12.5px;line-height:1.25;color:var(--muted);text-align:center}
+.cap.emp{color:var(--text);font-weight:700}
+.note{color:var(--muted);font-size:14px;margin:0 0 18px}
+.hatch{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:block;aspect-ratio:1;width:100%;border-radius:50%;perspective:700px;transition:transform .15s}
+.hatch:hover:not([aria-disabled=true]){transform:scale(1.05)}
+.hatch:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.coin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+.hatch.open .coin{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--line2);overflow:hidden}
+.front{background:radial-gradient(circle at 50% 38%,#0F2E45,#081B29 70%);box-shadow:inset 0 0 0 7px var(--panel),inset 0 0 0 8px var(--line)}
+.hatch:hover:not([aria-disabled=true]) .front{border-color:var(--cyan)}
+.back{transform:rotateY(180deg);border-color:var(--c);background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--c) 40%,#0B2233),color-mix(in srgb,var(--c) 12%,#081B29) 78%);box-shadow:inset 0 0 0 7px color-mix(in srgb,var(--c) 14%,#081B29),inset 0 0 0 8px var(--c)}
+.hatch .g{position:absolute;inset:0;display:grid;place-items:center;font-size:58px;line-height:1;color:var(--c);opacity:.28}
+.hatch .n{position:absolute;left:0;right:0;top:50%;transform:translateY(-68%);text-align:center;font:800 30px/1 Aptos,Arial,sans-serif;color:var(--text);text-shadow:0 1px 8px #000c;pointer-events:none}
+.hatch .s{position:absolute;left:0;right:0;top:50%;transform:translateY(130%);text-align:center;font-size:11px;color:var(--muted);pointer-events:none}
+.back .s{color:var(--text);font-weight:700}
+.hatch[aria-disabled=true]{opacity:.55}
+.progress .t.hint{color:var(--orange);font-weight:700}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.hatch.shake{animation:shake .4s}
+dialog{border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--text);padding:0;width:min(680px,calc(100% - 24px));max-height:calc(100dvh - 24px);margin:auto}
+dialog::backdrop{background:rgba(2,8,13,.8)}
+.mh{position:relative;padding:22px 24px 16px;background:var(--blue);border-radius:9px 9px 0 0}
+.mh .k{font-size:13px;color:#CDEBF7}
+.mh h2{font:800 clamp(22px,5vw,28px)/1.15 Aptos,Arial,sans-serif;margin:6px 40px 0 0}
+.x{all:unset;position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:#ffffff22;font-size:18px}
+.x:hover{background:#ffffff44}.x:focus-visible,.btn:focus-visible,.nav:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.mb{padding:18px 24px 8px;overflow:auto;max-height:calc(100dvh - 220px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line2);color:var(--text);background:var(--panel)}
+.chip.cat{border-color:var(--c);color:var(--c);font-weight:700}
+.chip.by{border-style:dashed;color:var(--muted)}
+.teaser{margin:0 0 18px;font-size:16px}
+h3{font:700 15px Aptos,Arial,sans-serif;color:var(--cyan);margin:0 0 8px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.ph h3{margin:0}
+.btn{all:unset;cursor:pointer;background:var(--orange);color:#0A1400;font:700 14px Aptos,Arial,sans-serif;padding:9px 16px;border-radius:999px}
+.btn:hover{filter:brightness(1.1)}
+.prompt{background:var(--panel);border-left:4px solid var(--orange);border-radius:6px;padding:14px 16px;margin:0 0 20px;font-size:15px;line-height:1.6;white-space:pre-wrap}
+.prompt b{color:var(--orange);font-weight:700}
+ol.steps b{color:var(--orange)}
+ol.steps{margin:0 0 20px;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 10px 38px;font-size:15px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.tip{background:#0E2A24;border-left:4px solid var(--wissen);border-radius:6px;padding:12px 16px;margin:0 0 18px;font-size:15px}
+.tip strong{color:var(--wissen);display:block;margin-bottom:2px}
+.mf{display:flex;justify-content:space-between;gap:12px;padding:14px 24px 20px;border-top:1px solid var(--line)}
+.nav{all:unset;cursor:pointer;font-size:14px;font-weight:700;color:var(--cyan);border:1px solid var(--cyan);padding:8px 16px;border-radius:999px}
+.nav[disabled]{opacity:.35;cursor:not-allowed}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--text);color:#06141F;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+section.how{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:26px 24px;margin-bottom:26px}
+section.how h2{font:700 22px Aptos,Arial,sans-serif;color:var(--cyan);margin:0 0 14px}
+section.how h2:not(:first-child){margin-top:28px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14.5px}
+.card h4{margin:0 0 4px;font-size:15px;color:var(--text)}
+.card.f{border-top:3px solid var(--orange)}
+.card p{margin:0;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.legend li{font-size:14px;display:flex;gap:6px;align-items:center;padding:5px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.legend i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.hints{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:0 0 30px}
+.hints div{border-left:3px solid var(--blue);padding-left:14px;font-size:14px;color:var(--muted)}
+.hints strong{display:block;color:var(--text);margin-bottom:2px}
+footer{color:var(--muted);font-size:13px}
+@media (max-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:14px 10px}.hatch .n{font-size:24px}}
+@media (max-width:460px){.grid{grid-template-columns:repeat(3,1fr)}.wrap{padding:20px 14px 48px}.mb{padding:16px 16px 6px}.mh{padding:20px 16px 14px}.mf{padding:12px 16px 16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header><img src="data:image/jpeg;base64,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" alt="Fuel4 Marketing"><span>Interne Übertragung · Adventskalender 2026</span></header>
+ <h1>Mission Advent</h1>
+ <p class="lead">24 Luken. 24 kleine KI-Momente. Ab dem 1. Dezember öffnet sich jeden Tag eine neue Luke, mit einem Prompt zum Kopieren und einer kleinen Aufgabe für die Crew.</p>
+
+ <div class="statusbar">
+  <div class="progress"><div class="t" id="ptxt" aria-live="polite">0 von 24 Luken geöffnet</div><div class="bar"><i id="pbar"></i></div></div>
+  <label class="preview" id="prevlbl" style="display:none"><input type="checkbox" id="prev"> Vorschau: alle Luken ohne Datumssperre ansehen</label>
+ </div>
+
+ <p class="note">Unter jeder Luke steht, wer sie am jeweiligen Tag im Team vorstellt.</p>
+ <ol class="grid" id="grid"></ol>
+
+ <section class="how">
+  <h2>So holst du alles raus</h2>
+  <div class="cols">
+   <div class="card"><h4>1 · Luke öffnen</h4><p>Ab dem 1. Dezember geht jeden Tag eine neue Luke auf. Verpasst? Vergangene Luken bleiben offen.</p></div>
+   <div class="card"><h4>2 · Prompt kopieren</h4><p>Mit einem Klick kopieren, in Langdock einfügen und die gelben [Platzhalter] mit deinen Angaben füllen.</p></div>
+   <div class="card"><h4>3 · Ausprobieren und teilen</h4><p>Nachfragen, verfeinern, staunen. Und dann: Erzähl dem Team von deiner Lieblingsluke.</p></div>
+  </div>
+  <h2>Die Prompt-Formel</h2>
+  <p style="margin:0 0 12px;color:var(--muted);font-size:15px">Gute Prompts haben vier Zutaten. Du musst nicht immer alle nutzen, aber je mehr davon drin sind, desto besser passt die Antwort.</p>
+  <div class="cols">
+   <div class="card f"><h4>Ziel</h4><p>Was soll die KI tun?<br>„Plane einen 7-tägigen Urlaub …“</p></div>
+   <div class="card f"><h4>Kontext</h4><p>Für wen, warum, mit welchen Rahmenbedingungen?<br>„… für 2 Erwachsene und 2 Kinder, Budget 3.000 € …“</p></div>
+   <div class="card f"><h4>Quelle</h4><p>Welche Infos, Dateien oder Bilder soll sie nutzen?<br>„… auf Basis des Textes, den ich hochlade …“</p></div>
+   <div class="card f"><h4>Erwartung</h4><p>Wie soll das Ergebnis aussehen?<br>„… als Tabelle mit Vor- und Nachteilen.“</p></div>
+  </div>
+  <h2>Von lustig bis richtig nützlich</h2>
+  <ul class="legend" id="legend"></ul>
+ </section>
+
+ <div class="hints">
+  <div><strong>Prüfen lohnt sich</strong>Die KI kann sich irren. Fakten, Zahlen, Preise und Termine bitte immer gegenchecken.</div>
+  <div><strong>Sicher unterwegs</strong>Keine echten Kundendaten, keine Namen von Beratern und keine internen Unterlagen in Prompts. Nutzt Platzhalter oder erfundene Beispiele.</div>
+  <div><strong>Keine Fotos von Kolleginnen und Kollegen</strong>Für Bilder reichen Beschreibungen, Rollen und Eigenschaften.</div>
+ </div>
+ <footer>Mission Control · Fuel4 Marketing · KI-Adventskalender 2026. Fragen? Meldet euch bei der Crew.</footer>
+</div>
+
+<dialog id="dlg" aria-labelledby="dtitle">
+ <div class="mh"><div class="k" id="dk"></div><h2 id="dtitle"></h2><button class="x" id="dx" aria-label="Schließen">✕</button></div>
+ <div class="mb">
+  <div class="chips" id="chips"></div>
+  <p class="teaser" id="dteaser"></p>
+  <div class="ph"><h3>Dein Prompt</h3><button class="btn" id="copy">Prompt kopieren</button></div>
+  <div class="prompt" id="dprompt"></div>
+  <h3>So geht’s</h3>
+  <ol class="steps" id="dsteps"></ol>
+  <div class="tip"><strong>Profi-Tipp</strong><span id="dtip"></span></div>
+ </div>
+ <div class="mf"><button class="nav" id="prevb"></button><button class="nav" id="nextb"></button></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite">Prompt kopiert</div>
+
+<script>
+var DOORS=[{"cat": "Wissen", "title": "Die Prompt-Formel im Selbsttest", "where": "KI-Chat", "teaser": "Erst schlecht fragen, dann gut fragen: Ziel, Kontext, Quelle, Erwartung. Und den Unterschied sehen.", "prompt": "Ich teste die Prompt-Formel. Schritt 1: Beantworte kurz die Frage „[Alltagsfrage, z. B. Was koche ich unter der Woche für zwei Personen?]“ ohne weitere Angaben. Schritt 2: Beantworte dieselbe Frage noch einmal mit diesen Angaben. Ziel: [was du willst]. Kontext: [für wen, Rahmenbedingungen, z. B. 30 Minuten, kein Fisch]. Quelle: [z. B. Zutaten, die ich zu Hause habe]. Erwartung: [Format, z. B. Tabelle mit 5 Gerichten]. Erkläre danach in zwei Sätzen, was sich verbessert hat.", "follow": "„Welche der vier Zutaten hat den größten Unterschied gemacht?“", "tip": "Du musst nicht immer alle vier Zutaten nutzen. Meist bringt der Kontext den größten Sprung.", "by": "Andreas", "emp": true}, {"cat": "Spaß", "title": "Die größten KI-Fails als Quiz", "where": "KI-Chat", "teaser": "Ein Quiz über KI-Pannen, das selbst Fehler enthalten kann. Genau das ist die Übung.", "prompt": "Erstelle ein Quiz mit fünf Fragen zu bekannten KI-Pannen (z. B. erfundene Quellen, falsche Fakten, komische Bilder). Je Frage drei Antworten, die richtige am Ende mit einer Erklärung. Nenne nur Fälle, die du sicher kennst, und kennzeichne jede Unsicherheit.", "follow": "„Welche dieser Antworten sollte ich nachprüfen?“", "tip": "Prüft zwei Antworten im Team nach. Wer zuerst einen Fehler findet, bekommt den Kaffee.", "by": "Joachim", "emp": true}, {"cat": "Arbeit", "title": "Eine Headline, fünf Tonlagen", "where": "KI-Chat", "teaser": "Seriös, frech, emotional, knapp, ironisch: ein Thema, fünf Stimmen.", "prompt": "Schreibe für [Thema, z. B. die neue Kampagne für Vermögensberater] je eine Headline in fünf Tonlagen: seriös, frech, emotional, knapp, ironisch. Zielgruppe: [wer liest das]. Maximal [8] Wörter pro Headline. Sage am Ende, welche Tonlage du für [Kanal, z. B. Newsletter] empfiehlst und warum.", "follow": "„Mische die besten Teile aus Variante 2 und 4.“", "tip": "Die Tonlagen sind Rohstoff, kein Endergebnis. Oft steckt die beste Headline in der Mischung.", "by": "Cédric", "emp": true}, {"cat": "Kreativ", "title": "Unsere Crew im Raumanzug", "where": "KI-Chat + Bild erstellen", "teaser": "Das Team als Astronauten-Crew mit Rollen, Sprüchen und einem Bild dazu.", "prompt": "Beschreibe unser Team als Astronauten-Crew. Rollen: [z. B. Kommandantin für Strategie, Bordtechniker für Technik, Funkerin für Social Media]. Gib jeder Figur ein Merkmal und einen Spruch. Erstelle danach ein Bild der Crew im Stil eines freundlichen Comics, ohne Text im Bild. Wenn ich „weiter“ schreibe, kommt die nächste Figur.", "follow": "„Bei der Funkerin soll das Headset größer sein.“", "extra": "Mit „weiter“ bekommst du die nächste Figur.", "tip": "Keine Fotos von Kolleginnen und Kollegen hochladen. Rollen und Eigenschaften reichen für eine gute Crew.", "by": "Tamara", "emp": true}, {"cat": "Arbeit", "title": "Aus einem Stichpunkt wird ein Post", "where": "KI-Chat", "teaser": "Ein Satz Rohmaterial, drei Social-Media-Varianten für Vertriebspartner.", "prompt": "Mach aus diesem Stichpunkt einen Social-Media-Post für Vertriebspartner: [Stichpunkt]. Ton: [z. B. persönlich und nahbar]. Länge: [max. 600 Zeichen]. Gib mir drei Varianten mit verschiedenen ersten Sätzen und einen Vorschlag für Hashtags.", "follow": "„Variante 2, aber ohne Ausrufezeichen.“", "tip": "Der erste Satz entscheidet, ob weitergelesen wird. Lass dir dafür immer mehrere Optionen zeigen.", "by": "Mission Control", "emp": false}, {"cat": "Spaß", "title": "Das Meeting auf Schwäbisch", "where": "KI-Chat", "teaser": "Wenn ein Protokoll plötzlich nach Kehrwoche klingt.", "prompt": "Schreibe aus diesen Notizen ein Meeting-Protokoll auf Schwäbisch: [erfundene oder harmlose Notizen, z. B. Kaffee, Deadline verschoben, Kuchen]. Gliedere in Beschlüsse und To-dos mit Verantwortlichen. Höchstens 10 Zeilen.", "follow": "„Jetzt dasselbe auf Kölsch.“", "tip": "Echte Meetings nur nehmen, wenn nichts Internes drinsteht. Zum Üben reichen erfundene Notizen.", "by": "Nikolaus", "emp": false}, {"cat": "Wissen", "title": "Schwache Prompts reparieren", "where": "KI-Chat", "teaser": "Die KI bewertet deinen Prompt und baut ihn besser wieder auf.", "prompt": "Hier ist ein schwacher Prompt: „[z. B. Schreib was zu unserem Newsletter]“. Bewerte ihn nach Ziel, Kontext, Quelle und Erwartung, je ein Satz. Stelle mir dann bis zu drei Rückfragen. Schreibe danach eine verbesserte Version, die ich direkt nutzen kann.", "follow": "„Mach den neuen Prompt noch kürzer.“", "tip": "Speichere dir deine besten Prompts in einer eigenen Liste. Nach drei Wochen hast du ein Werkzeug.", "by": "Antje", "emp": true}, {"cat": "Arbeit", "title": "Vom Briefing zur Aufgabenliste", "where": "KI-Chat", "teaser": "Aus einem Fließtext-Briefing wird eine Tabelle mit Fristen und offenen Fragen.", "prompt": "Wandle dieses Briefing in eine Aufgabenliste um: [Briefingtext, anonymisiert]. Erstelle eine Tabelle mit Aufgabe, Verantwortlich ([Rollen statt Namen]), Frist und offener Frage. Markiere alles, was im Briefing unklar ist.", "follow": "„Sortiere nach Frist und fasse die offenen Fragen als Mail zusammen.“", "tip": "Die offenen Fragen sind oft der wertvollste Teil. Schickt sie vor dem Kick-off ans Team.", "by": "Carmen", "emp": true}, {"cat": "Kreativ", "title": "Der skeptische Kunde", "where": "KI-Chat", "teaser": "Rollenwechsel: Die KI zerlegt deinen Text, bevor es der echte Kunde tut.", "prompt": "Du bist [ein skeptischer Marketingleiter ohne Zeit]. Ich zeige dir gleich einen Text. Zerlege ihn: Was glaubst du nicht, was fehlt dir, was klingt nach Floskel? Danach gib mir drei konkrete Verbesserungen. Hier ist der Text: [Text].", "follow": "„Jetzt als freundliche Lektorin, aber mit denselben Kritikpunkten.“", "tip": "Für sanfteres Feedback wähle als Rolle eine freundliche Lektorin. Die Kritikpunkte bleiben dieselben.", "by": "Elke", "emp": true}, {"cat": "Spaß", "title": "Unsere Geschichte, gemütlich erzählt", "where": "KI-Chat", "teaser": "Fuel4 als Wissenssendung für Kinder: ein Erklärer in Latzhose am Bauwagen.", "prompt": "Erzähle die Geschichte von [Firmenname] als gemütliche Wissenssendung für Kinder, wie ein Erklärer in Latzhose an einem Bauwagen. Nutze diese Fakten: [3 bis 4 Fakten, z. B. Gründungsjahr, Kunden, Lieblingsprojekt]. Höchstens 15 Sätze, am Ende ein Merksatz.", "follow": "„Erkläre jetzt, was ein Newsletter ist, im selben Stil.“", "tip": "Bekannte Fernsehfiguren bildet die KI nicht zuverlässig nach. Deshalb beschreiben wir den Stil, nicht die Person.", "by": "Anna", "emp": true}, {"cat": "Arbeit", "title": "Lange Mail, kurz gefasst", "where": "KI-Chat", "teaser": "Drei Sätze Zusammenfassung, Aufgabenliste und ein Antwortentwurf.", "prompt": "Fasse diese Mail in drei Sätzen zusammen und nenne die Aufgaben für mich: [Mailtext ohne personenbezogene Daten]. Schreibe danach einen Antwortentwurf in [Du/Sie], Ton: [freundlich und klar], höchstens 100 Wörter.", "follow": "„Etwas direkter, und die Frist deutlicher.“", "tip": "Den Antwortentwurf immer selbst lesen, bevor er rausgeht. Du unterschreibst, nicht die KI.", "by": "Sven", "emp": true}, {"cat": "Wissen", "title": "Die KI fragt zuerst", "where": "KI-Chat", "teaser": "Erst Rückfragen, dann Ergebnis. So wird die Antwort passender.", "prompt": "Ich möchte [Ziel, z. B. einen Plan für den Jahresrückblick]. Bevor du antwortest, stelle mir höchstens fünf Rückfragen, jeweils mit einer Beispielantwort. Warte auf meine Antworten und erstelle dann das Ergebnis im Format [Format, z. B. Checkliste].", "follow": "„Welche Rückfrage hätte ich selbst vergessen?“", "tip": "Gerade bei großen Aufgaben spart die Rückfrage-Runde zwei bis drei Korrekturschleifen.", "by": "Emmi der Hund", "emp": false}, {"cat": "Kreativ", "title": "Zehn Betreffzeilen und ein Test", "where": "KI-Chat", "teaser": "Zehn Varianten und ein Vorschlag für den A/B-Test.", "prompt": "Schreibe zehn Betreffzeilen für [Newsletter-Thema], Zielgruppe [wer]. Mische Fragen, Zahlen und Neugier. Wähle die besten zwei für einen A/B-Test und sage, welche Kennzahl ich vergleichen soll.", "follow": "„Gib mir noch drei Varianten ohne Fragezeichen.“", "tip": "Unter 50 Zeichen bleibt die Betreffzeile auf dem Smartphone lesbar.", "by": "Weihnachtshirsch", "emp": false}, {"cat": "Spaß", "title": "Der Tag als Reimgedicht", "where": "KI-Chat", "teaser": "Aus drei Stichpunkten wird eine Ballade über euren Arbeitstag.", "prompt": "Fasse meinen Arbeitstag als Reimgedicht mit vier Strophen zusammen. Ton: [z. B. augenzwinkernd oder dramatisch wie eine Mondlandung]. Das ist passiert: [3 bis 5 Stichpunkte, ohne Kundennamen]. Setze am Ende eine Pointe für das Team.", "follow": "„Noch einmal, aber als Heldenballade.“", "tip": "Keine Kundennamen oder Namen von Beratern in die Stichpunkte. „Der Typ mit dem Server“ reicht völlig.", "by": "Matthias", "emp": true}, {"cat": "Arbeit", "title": "Aus Rohnotizen wird ein Ablaufplan", "where": "KI-Chat", "teaser": "Notizen rein, Checkliste mit Fristen und Puffer raus.", "prompt": "Baue aus diesen Rohnotizen einen Ablaufplan für [Kampagne oder Event]: [Notizen]. Gliedere in Vorbereitung, Umsetzung und Nachbereitung, mit Checkliste und Fristen, rückwärts gerechnet vom Zieldatum [Datum]. Plane einen Puffer ein und markiere Risiken.", "follow": "„Wo ist der Plan am knappsten kalkuliert?“", "tip": "Fristen immer gegen den echten Kalender prüfen. Feiertage und Urlaube kennt die KI nicht.", "by": "Celine", "emp": true}, {"cat": "Wissen", "title": "Faktencheck-Challenge", "where": "KI-Chat", "teaser": "Die KI behauptet, du prüfst. Wer findet den Fehler?", "prompt": "Nenne mir fünf überraschende Fakten zu [Thema]. Gib zu jedem eine Quelle an und bewerte, wie sicher du bist (hoch, mittel, niedrig). Ich prüfe danach zwei davon selbst.", "follow": "„Gibt es zu Fakt 3 eine zweite, unabhängige Quelle?“", "tip": "Erfundene Quellen sind der Klassiker. Link anklicken und die Aussage im Original suchen.", "by": "Valérie", "emp": true}, {"cat": "Kreativ", "title": "Das Motiv fürs Schaufenster", "where": "KI-Chat + Bild erstellen", "teaser": "Slogan und Bildidee für einen Bildschirm im Schaufenster, in drei Stilen.", "prompt": "Entwirf ein Bildschirm-Motiv im Querformat 16:9 für [Anlass, z. B. Beratungstermin im Januar]. Gib mir einen Slogan (höchstens 6 Wörter) und eine Bildidee in drei Stilen: klar und seriös, warm und persönlich, mutig und grafisch. Erstelle danach das Bild zu Stil 1, ohne Text und Logo im Bild.", "follow": "„Stil 2 als Bild, mit mehr Weißraum links.“", "tip": "Text und Logo setzt ihr danach selbst in PowerPoint auf das Bild. So bleiben sie fehlerfrei.", "by": "Christine", "emp": true}, {"cat": "Arbeit", "title": "Aus dem Leitfaden wird eine FAQ", "where": "KI-Chat", "teaser": "Lange Anleitung rein, acht kurze Fragen mit Antworten raus.", "prompt": "Schreibe aus diesem Leitfaden eine FAQ mit acht Fragen und kurzen Antworten, je höchstens drei Sätze. Die Leser sind [Zielgruppe, z. B. Vermögensberater mit wenig Technikerfahrung]. Leitfaden: [Text einfügen].", "follow": "„Welche Frage fehlt noch, die Einsteiger sicher stellen?“", "tip": "Lass dir zusätzlich die drei häufigsten Fehler als Warnbox schreiben. Die liest jeder.", "by": "Lada", "emp": true}, {"cat": "Spaß", "title": "Die Legende vom Kaffeeautomaten", "where": "KI-Chat", "teaser": "Euer Running Gag wird zur Sage in drei Kapiteln.", "prompt": "Erfinde die Legende vom [Running Gag, z. B. Kaffeeautomat im dritten Stock] als Sage in drei Kapiteln. Figuren: [erfundene Spitznamen]. Stil: [z. B. Heldenepos]. Baue drei Insider ein: [Insider 1, Insider 2, Insider 3].", "follow": "„Schreibe ein viertes Kapitel mit einem Plot-Twist.“", "tip": "Insider, die nur vier Leute verstehen, sind die besten. Teilt die Sage im Teamchat.", "by": "Weihnachtshirsch", "emp": false}, {"cat": "Privat", "title": "Das Wochenende planen", "where": "KI-Chat", "teaser": "Ausflug mit Zeitplan, Budget und Plan B bei Regen.", "prompt": "Plane einen Ausflug für [Personen, z. B. 2 Erwachsene und 2 Kinder] am [Wochenende] in [Region]. Budget: [Betrag]. Interessen: [z. B. Natur, kein Museum]. Erstelle einen Zeitplan mit Alternativen bei Regen.", "follow": "„Rechne die Kosten pro Person aus.“", "tip": "Öffnungszeiten und Preise immer auf der Website des Ziels prüfen. Die ändern sich ständig.", "by": "Emmi der Hund", "emp": false}, {"cat": "Wissen", "title": "Ein Thema in fünf Minuten", "where": "KI-Chat", "teaser": "Erklärung, Beispiel, Quiz und Merksatz in einem Rutsch.", "prompt": "Erkläre mir [Thema, z. B. wie Algorithmen Social-Feeds sortieren] in fünf Minuten: erst in drei Sätzen, dann mit einem Beispiel aus dem Alltag, dann ein Quiz mit drei Fragen und zum Schluss ein Merksatz. Mein Level: [Einsteiger].", "follow": "„Erkläre es jetzt, als würde ich es einem Zehnjährigen erzählen.“", "tip": "Beantworte das Quiz, bevor du die Lösung liest. Das Gelernte bleibt so deutlich länger hängen.", "by": "Chantal", "emp": true}, {"cat": "Arbeit", "title": "Das Jahr als Tabelle", "where": "KI-Chat", "teaser": "2026 in Highlights, Learnings und Zielen für 2027.", "prompt": "Fasse mein Jahr 2026 als Tabelle zusammen. Spalten: Highlight, Learning, Ziel für 2027. Das war los: [Stichpunkte zu deiner Arbeit]. Ergänze drei Fragen, die mir im Jahresgespräch helfen.", "follow": "„Welche zwei Ziele sind am realistischsten?“", "tip": "Nur über dich selbst schreiben, nicht über Leistungen anderer.", "by": "Mission Control", "emp": false}, {"cat": "Kreativ", "title": "Die persönliche Weihnachtskarte", "where": "KI-Chat", "teaser": "Eine Karte pro Person, jede mit eigenem Insider.", "prompt": "Schreibe eine Weihnachtskarte für [Vorname] in [Du-Form]. Ich verbinde mit der Person: [ein gemeinsames Projekt oder ein Insider]. Ton: [herzlich mit Augenzwinkern], höchstens 60 Wörter. Gib mir zwei Varianten.", "follow": "„Variante 1, aber etwas leiser.“", "tip": "Nur Dinge nennen, die die Person auch gern im Team geteilt sieht.", "by": "Weihnachtsmann", "emp": false}, {"cat": "Spaß", "title": "Das Abschluss-Gedicht der Crew", "where": "KI-Chat", "teaser": "Jede und jeder gibt einen Satz, die KI macht daraus ein Gedicht.", "prompt": "Schreibe ein Abschlussgedicht für unser Team aus diesen Sätzen, die jede und jeder beisteuert: [ein Satz pro Person, ohne sensible Angaben]. Zwölf Zeilen, Reim, Ton: [feierlich mit Raumfahrt-Wortschatz]. Beende das Gedicht mit „Mission Advent abgeschlossen.“", "follow": "„Und jetzt als Version zum Vorlesen auf der Weihnachtsfeier.“", "tip": "Sammelt die Sätze vorher im Teamchat. Dann hat das Gedicht am Ende wirklich alle an Bord.", "by": "Weihnachtsmann", "emp": false}], COL={"Spa\u00df": "#FF8A3D", "Arbeit": "#7FD1F0", "Kreativ": "#FF6FB5", "Wissen": "#6FCF97", "Privat": "#C79BFF"}, DESC={"Spaß": "zum Lachen", "Arbeit": "für den Job", "Kreativ": "zum Gestalten", "Wissen": "zum Verstehen", "Privat": "für zu Hause"};
+var MONTH="Dezember", YEAR=2026, WD=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
+var A="Captain Andreas",C="Carmi",M="Mission Control",W="Weihnachtsmann",N="Nikolaus",D="Weihnachtshirsch",E="Emmi der Hund";
+var CREW=[A,C,M,E,D,N,A,M,C,D,D,M,C,E,A,M,M,C,E,D,E,A,W,W];
+var opened=new Set(), session=new Set(), cur=0;
+var GL={"Spaß":"★","Arbeit":"◆","Kreativ":"✦","Wissen":"●","Privat":"♥"};
+try{var sv=JSON.parse(localStorage.getItem("mission-advent-opened")||"[]"); if(Array.isArray(sv)) sv.forEach(function(n){ if(realOk(n)) opened.add(n); });}catch(e){}
+var $=function(id){return document.getElementById(id)};
+try{ if(new URLSearchParams(location.search).get("vorschau")==="carmi2026"){ document.getElementById("prevlbl").style.display=""; } }catch(e){}
+function dateOf(n){return new Date(YEAR,11,n)}
+function wd(n){return WD[dateOf(n).getDay()]}
+function realOk(n){var t=new Date(); t.setHours(0,0,0,0); return t>=dateOf(n);}
+var REDUCE=false; try{REDUCE=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+function unlocked(n){
+  if($("prev").checked) return true;
+  var t=new Date(); t.setHours(0,0,0,0); return t>=dateOf(n);
+}
+function save(){try{localStorage.setItem("mission-advent-opened",JSON.stringify(Array.from(opened)))}catch(e){}}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function hl(s){return esc(s).replace(/\[([^\]]+)\]/g,"<b>[$1]</b>")}
+function updateStatus(c){
+  var t=$("ptxt"); t.classList.remove("hint");
+  if($("prev").checked) t.textContent="Vorschau: alle Luken offen, geöffnete werden nicht gespeichert.";
+  else if(new Date()<dateOf(1)) t.textContent="Die erste Luke öffnet sich am 1. Dezember.";
+  else t.textContent=c+" von 24 Luken geöffnet";
+}
+function renderGrid(){
+  var g=$("grid"); g.innerHTML="";
+  DOORS.forEach(function(d,i){
+    var n=i+1, li=document.createElement("li"), b=document.createElement("button");
+    b.className="hatch"; b.type="button";
+    var ok=unlocked(n), isOpen=(opened.has(n)&&realOk(n))||session.has(n);
+    b.style.setProperty("--c",COL[d.cat]); if(isOpen){b.classList.add("open");}
+    if(!ok) b.setAttribute("aria-disabled","true");
+    b.innerHTML='<span class="coin"><span class="face front"><span class="n">'+n+'</span><span class="s">'+(ok?'öffnen':'ab '+n+'. Dez.')+'</span></span><span class="face back"><span class="g">'+GL[d.cat]+'</span><span class="n">'+n+'</span><span class="s">'+d.cat+'</span></span></span>';
+    b.setAttribute("aria-label","Luke "+n+(ok?(isOpen?", geöffnet, "+d.title:", öffnen"):", gesperrt bis "+n+". Dezember"));
+    b.addEventListener("click",function(){
+      if(ok){
+        if(b.classList.contains("open")||REDUCE){openDoor(n);return;}
+        b.classList.add("open"); setTimeout(function(){openDoor(n)},520); return;
+      }
+      b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+      var t=$("ptxt"); t.textContent="Lieber Astronaut, Luke "+n+" öffnet sich am "+n+". Dezember."; t.classList.add("hint");
+    });
+    li.appendChild(b); var cp=document.createElement("span"); cp.className="cap"+(d.emp?" emp":""); cp.textContent=d.by; li.appendChild(cp); g.appendChild(li);
+  });
+  var c=new Set(Array.from(opened).concat(Array.from(session))).size; updateStatus(c); $("pbar").style.width=(c/24*100)+"%";
+}
+function openDoor(n){
+  cur=n; var d=DOORS[n-1];
+  if($("prev").checked){session.add(n);}else{opened.add(n); save();}
+  var c=COL[d.cat];
+  $("dlg").style.setProperty("--c",c);
+  $("dk").textContent="Luke "+n+" · "+wd(n)+", "+n+". "+MONTH;
+  $("dtitle").textContent=d.title;
+  $("chips").innerHTML='<span class="chip cat" style="--c:'+c+'">'+d.cat+'</span><span class="chip">Wo: '+esc(d.where.replace('KI-Chat','Langdock'))+'</span><span class="chip by">Präsentiert von: '+esc(d.by||CREW[n-1])+'</span>';
+  $("dteaser").textContent=d.teaser;
+  $("dprompt").innerHTML=hl(d.prompt);
+  var steps=["Öffne Langdock und starte einen neuen Chat.","Klicke auf „Prompt kopieren“, füge den Text in Langdock ein und ersetze die gelben [Platzhalter] durch deine Angaben. Noch nicht abschicken, bis alles passt.","Abschicken, lesen und nachfragen, zum Beispiel: "+d.follow];
+  if(d.extra) steps.push(d.extra);
+  $("dsteps").innerHTML=steps.map(function(s){return "<li>"+hl(s)+"</li>"}).join("");
+  $("dtip").textContent=d.tip;
+  var p=$("prevb"), nx=$("nextb");
+  p.textContent=n>1?"‹ Luke "+(n-1):"‹"; p.disabled=n<=1;
+  nx.textContent=n<24?"Luke "+(n+1)+" ›":"›"; nx.disabled=n>=24||!unlocked(n+1);
+  if(!$("dlg").open) $("dlg").showModal();
+  $("dlg").querySelector(".mb").scrollTop=0;
+  renderGrid();
+}
+function toast(){var t=$("toast");t.classList.add("on");setTimeout(function(){t.classList.remove("on")},1600)}
+$("copy").addEventListener("click",function(){
+  var text=DOORS[cur-1].prompt;
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast()}catch(e){}document.body.removeChild(ta)}
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(toast,fallback)} else fallback() }catch(e){fallback()}
+});
+$("dx").addEventListener("click",function(){$("dlg").close()});
+$("dlg").addEventListener("click",function(e){ if(e.target===$("dlg")) $("dlg").close() });
+$("prevb").addEventListener("click",function(){ if(cur>1) openDoor(cur-1) });
+$("nextb").addEventListener("click",function(){ if(cur<24&&unlocked(cur+1)) openDoor(cur+1) });
+$("prev").addEventListener("change",function(){ if(!$("prev").checked) session.clear(); renderGrid(); });
+$("legend").innerHTML=Object.keys(COL).map(function(k){return '<li style="--c:'+COL[k]+'"><i></i><strong>'+k+'</strong> '+DESC[k]+'</li>'}).join("");
+renderGrid();
+</script>
+</body>
+</html>
